@@ -1,0 +1,57 @@
+<!--index.wxml-->
+<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <view class="title">🎧 蓝牙设备测试工具</view>
+    <view class="subtitle">用于获取耳机等设备的设备ID</view>
+
+    <view class="status-card">
+      <view class="status-title">当前状态</view>
+      <view class="status-info">蓝牙适配器: {{bluetoothReady ? '✅ 已开启' : '❌ 未开启'}}</view>
+      <view class="status-info">扫描状态: {{isScanning ? '🔍 扫描中...' : '⏹️ 已停止'}}</view>
+      <view class="status-info">发现设备: {{devices.length}} 个</view>
+    </view>
+
+    <view class="button-group">
+      <button bindtap="initBluetooth" type="primary" disabled="{{bluetoothReady}}">
+        1. 初始化蓝牙
+      </button>
+      <button bindtap="startScan" type="default" disabled="{{!bluetoothReady || isScanning}}">
+        2. 开始扫描（10秒）
+      </button>
+      <button bindtap="getBluetoothDevices" type="default" disabled="{{!bluetoothReady}}">
+        3. 刷新设备列表
+      </button>
+    </view>
+
+    <!-- 使用说明 -->
+    <view class="tips">
+      <view class="tips-title">💡 使用说明：</view>
+      <view class="tips-item">1. 确保你的耳机已经开启并处于可发现状态</view>
+      <view class="tips-item">2. 点击"初始化蓝牙"按钮</view>
+      <view class="tips-item">3. 点击"开始扫描"并等待10秒</view>
+      <view class="tips-item">4. 在设备列表中找到你的耳机</view>
+      <view class="tips-item">5. 复制设备ID供后续开发使用</view>
+    </view>
+
+    <!-- 设备列表 -->
+    <view class="device-list" wx:if="{{devices.length > 0}}">
+      <view class="list-title">📱 发现的设备 (点击复制设备ID):</view>
+      <view class="device-item" wx:for="{{devices}}" wx:key="deviceId" bindtap="copyDeviceId" data-device-id="{{item.deviceId}}">
+        <view class="device-header">
+          <view class="device-name">{{item.name || '未知设备'}}</view>
+          <view class="device-signal">{{item.RSSI}}dBm</view>
+        </view>
+        <view class="device-id">设备ID: {{item.deviceId}}</view>
+        <view class="device-type">类型: {{item.deviceType === 0 ? '经典蓝牙' : '低功耗蓝牙'}}</view>
+        <view class="copy-hint">点击复制设备ID</view>
+      </view>
+    </view>
+
+    <!-- 连接的设备 -->
+    <view class="connected-device" wx:if="{{connectedDeviceId}}">
+      <view class="connected-title">🔗 当前连接的设备:</view>
+      <view class="connected-info">{{connectedDeviceId}}</view>
+    </view>
+  </view>
+</scroll-view>

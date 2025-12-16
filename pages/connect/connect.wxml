@@ -1,0 +1,111 @@
+<view class="container">
+  <view class="header">
+    <view class="title">智能手环连接</view>
+    <view class="subtitle">请按照以下步骤连接您的J2208手环</view>
+  </view>
+
+  <!-- 状态指示器 -->
+  <view class="status-section">
+    <view class="status-item">
+      <view class="status-icon {{bluetoothStatus ? 'active' : ''}}">
+        {{bluetoothStatus ? '✓' : '○'}}
+      </view>
+      <text class="status-text">手机蓝牙已开启</text>
+    </view>
+    <view class="status-item">
+      <view class="status-icon {{deviceStatus ? 'active' : ''}}">
+        {{deviceStatus ? '✓' : '○'}}
+      </view>
+      <text class="status-text">手环设备已发现</text>
+    </view>
+    <view class="status-item">
+      <view class="status-icon {{connectedStatus ? 'active' : ''}}">
+        {{connectedStatus ? '✓' : '○'}}
+      </view>
+      <text class="status-text">设备连接成功</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tips-section">
+    <view class="tips-title">💡 连接前请确认：</view>
+    <view class="tips-item">• 手机蓝牙已开启</view>
+    <view class="tips-item">• BLE手环已开机并处于可连接模式</view>
+    <view class="tips-item">• 手环与手机距离在1米内</view>
+    <view class="tips-item">• 手环支持服务UUID: FFF0</view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button
+      wx:if="{{!bluetoothStatus}}"
+      bindtap="initBluetooth"
+      type="primary"
+      class="action-btn"
+      loading="{{loading}}"
+    >
+      开启蓝牙
+    </button>
+
+    <button
+      wx:elif="{{!connectedStatus && !scanning}}"
+      bindtap="startScan"
+      type="primary"
+      class="action-btn"
+      loading="{{loading}}"
+    >
+      开始搜索设备
+    </button>
+
+    <button
+      wx:elif="{{scanning}}"
+      bindtap="stopScan"
+      type="warn"
+      class="action-btn"
+    >
+      停止搜索
+    </button>
+
+    <button
+      wx:elif="{{connectedStatus}}"
+      bindtap="goToDashboard"
+      type="primary"
+      class="action-btn"
+    >
+      进入主界面
+    </button>
+  </view>
+
+  <!-- 设备列表 -->
+  <view class="device-list" wx:if="{{devices.length > 0}}">
+    <view class="list-title">发现的设备 (基于服务UUID: FFF0)：</view>
+    <view class="device-item" wx:for="{{devices}}" wx:key="deviceId">
+      <view class="device-info">
+        <view class="device-name">{{item.displayName}}</view>
+        <view class="device-id">ID: {{item.deviceId}}</view>
+        <view class="device-signal">信号: {{item.RSSI || '--'}}dBm</view>
+        <view class="device-type">
+          目标BLE设备 (服务UUID: FFF0)
+        </view>
+      </view>
+      <button
+        class="connect-btn primary"
+        size="mini"
+        bindtap="connectDevice"
+        data-device-id="{{item.deviceId}}"
+        loading="{{connectingDeviceId === item.deviceId}}"
+      >
+        {{connectingDeviceId === item.deviceId ? '连接中...' : '连接'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-section" wx:if="{{errorMessage}}">
+    <view class="error-message">
+      <text class="error-icon">⚠️</text>
+      <text class="error-text">{{errorMessage}}</text>
+    </view>
+    <button bindtap="retry" type="default" size="mini">重试</button>
+  </view>
+</view>

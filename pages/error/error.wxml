@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="error-icon">⚠️</view>
+  <view class="error-title">{{title}}</view>
+  <view class="error-message">{{message}}</view>
+
+  <view class="error-details" wx:if="{{showDetails}}">
+    <view class="details-title">错误详情:</view>
+    <view class="details-content">{{errorDetails}}</view>
+  </view>
+
+  <view class="action-buttons">
+    <button bindtap="retry" type="primary" class="retry-btn">
+      {{retryText}}
+    </button>
+    <button bindtap="goHome" type="default" class="home-btn">
+      返回首页
+    </button>
+    <button bindtap="toggleDetails" type="default" size="mini" class="details-btn">
+      {{showDetails ? '隐藏' : '显示'}}详情
+    </button>
+  </view>
+
+  <!-- 帮助提示 -->
+  <view class="help-tips" wx:if="{{showHelp}}">
+    <view class="tips-title">💡 可能的解决方案:</view>
+    <view class="tips-list">
+      <view class="tip-item" wx:for="{{tips}}" wx:key="index">
+        {{index + 1}}. {{item}}
+      </view>
+    </view>
+  </view>
+</view>

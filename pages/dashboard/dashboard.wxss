@@ -1,0 +1,106 @@
+/* 简化版Dashboard样式 */
+page {
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+/* 设备状态 */
+.device-status {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30rpx;
+  border-radius: 15rpx;
+  text-align: center;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  font-size: 28rpx;
+}
+
+.device-status.connected {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.device-status.disconnected {
+  background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);
+}
+
+/* 数据网格 - 清晰的2x3布局 */
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 数据卡片 - 统一样式 */
+.data-card {
+  background: white;
+  padding: 30rpx;
+  border-radius: 15rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+  min-height: 200rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+}
+
+.card-value {
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #007aff;
+  text-align: center;
+}
+
+.card-unit {
+  font-size: 22rpx;
+  color: #666;
+  text-align: center;
+}
+
+.card-info {
+  font-size: 22rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* 操作按钮区域 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* 按钮样式 */
+button {
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+button[type="primary"] {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+button[type="primary"][loading] {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+}
+
+/* 响应式设计 - 手机端单列显示 */
+@media (max-width: 400px) {
+  .data-grid {
+    grid-template-columns: 1fr;
+  }
+}

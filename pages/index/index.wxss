@@ -1,0 +1,181 @@
+/**index.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 30rpx;
+}
+
+.title {
+  font-size: 42rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 16rpx;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  text-align: center;
+  margin-bottom: 40rpx;
+  color: #666;
+}
+
+/* 状态卡片 */
+.status-card {
+  background: white;
+  margin: 30rpx 0;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+.status-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.status-info {
+  font-size: 28rpx;
+  margin: 12rpx 0;
+  color: #555;
+}
+
+/* 按钮组 */
+.button-group {
+  margin: 30rpx 0;
+}
+
+.button-group button {
+  margin: 20rpx 0;
+  border-radius: 12rpx;
+}
+
+/* 使用说明 */
+.tips {
+  background: #fff3cd;
+  border: 2rpx solid #ffeaa7;
+  margin: 30rpx 0;
+  padding: 30rpx;
+  border-radius: 12rpx;
+}
+
+.tips-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #856404;
+}
+
+.tips-item {
+  font-size: 26rpx;
+  margin: 12rpx 0;
+  color: #856404;
+  line-height: 1.5;
+}
+
+/* 设备列表 */
+.device-list {
+  margin: 30rpx 0;
+}
+
+.list-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+.device-item {
+  background: white;
+  margin: 20rpx 0;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  border-left: 8rpx solid #007aff;
+  transition: all 0.2s;
+}
+
+.device-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.15);
+}
+
+.device-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.device-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.device-signal {
+  font-size: 24rpx;
+  color: #666;
+  background: #f0f0f0;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.device-id {
+  font-size: 24rpx;
+  color: #007aff;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+  font-family: monospace;
+  background: #f8f9ff;
+  padding: 12rpx;
+  border-radius: 8rpx;
+}
+
+.device-type {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.copy-hint {
+  font-size: 22rpx;
+  color: #999;
+  text-align: center;
+  font-style: italic;
+}
+
+/* 连接的设备 */
+.connected-device {
+  background: #d4edda;
+  border: 2rpx solid #c3e6cb;
+  margin: 30rpx 0;
+  padding: 30rpx;
+  border-radius: 12rpx;
+}
+
+.connected-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  color: #155724;
+}
+
+.connected-info {
+  font-size: 24rpx;
+  color: #155724;
+  word-break: break-all;
+  font-family: monospace;
+}

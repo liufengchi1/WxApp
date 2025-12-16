@@ -1,0 +1,74 @@
+<view class="container">
+  <!-- 设备状态 -->
+  <view class="device-status {{connected ? 'connected' : 'disconnected'}}">
+    <text>{{connected ? '已连接设备' : '未连接'}}</text>
+    <text wx:if="{{deviceId}}">{{deviceId}}</text>
+  </view>
+
+  <!-- 连接按钮 -->
+  <button wx:if="{{!connected}}" bindtap="goToConnect" type="primary" size="mini">
+    连接设备
+  </button>
+
+  <!-- 核心数据显示 -->
+  <view class="data-grid">
+    <!-- 心率 -->
+    <view class="data-card">
+      <text class="card-title">❤️ 心率</text>
+      <text class="card-value">{{heartRate}}</text>
+      <text class="card-unit">bpm</text>
+
+      <!-- 获取最新心率 -->
+      <button bindtap="getLatestHeartRate" type="default" size="mini" loading="{{loadingLatestHeartRate}}">
+        {{loadingLatestHeartRate ? '读取中...' : '获得最新心率'}}
+      </button>
+
+      <!-- 实时测量心率 -->
+      <button bindtap="measureHeartRate" type="primary" size="mini" loading="{{loadingMeasureHeartRate}}" style="margin-top: 10rpx;">
+        {{loadingMeasureHeartRate ? '测量中...' : '实时测量心率'}}
+      </button>
+    </view>
+
+    <!-- 电量 -->
+    <view class="data-card">
+      <text class="card-title">🔋 电量</text>
+      <text class="card-value">{{batteryLevel}}</text>
+      <text class="card-unit">%</text>
+    </view>
+
+    <!-- 设备信息 -->
+    <view class="data-card">
+      <text class="card-title">📱 设备信息</text>
+      <text class="card-info">型号: {{deviceInfo.model || 'J2208'}}</text>
+      <text class="card-info">ANCS: {{deviceInfo.ancs.enabled ? '已启用' : '已关闭'}}</text>
+      <text class="card-info" wx:if="{{deviceInfo.ancs.debugMode}}">ANCS调试: 开启</text>
+      <text class="card-info" wx:if="{{deviceInfo.baseHeartRateEnabled}}">基础心率: {{deviceInfo.baseHeartRateValue}} bpm</text>
+      <text class="card-info" wx:if="{{deviceInfo.error}}">{{deviceInfo.error}}</text>
+    </view>
+
+    <!-- MAC地址 -->
+    <view class="data-card">
+      <text class="card-title">🔗 MAC地址</text>
+      <text class="card-value" style="font-size: 28rpx;">{{macAddress}}</text>
+    </view>
+
+    <!-- 软件版本 -->
+    <view class="data-card">
+      <text class="card-title">💿 软件版本</text>
+      <text class="card-value">{{softwareVersion}}</text>
+      <text class="card-info" wx:if="{{softwareVersionTime}}">版本时间: {{softwareVersionTime}}</text>
+    </view>
+
+    <!-- 时间信息 -->
+    <view class="data-card">
+      <text class="card-title">🕐 时间信息</text>
+      <text class="card-value">{{timeInfo}}</text>
+    </view>
+  </view>
+
+  <!-- 获取所有数据按钮 -->
+  <view class="action-buttons">
+    <button bindtap="getAllCoreData" type="primary">获取所有数据</button>
+    <button bindtap="loadMockData" type="default" size="mini" style="margin-top: 20rpx;">加载模拟数据(仅调试)</button>
+  </view>
+</view>

@@ -1,0 +1,126 @@
+page {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  padding: 60rpx 40rpx;
+  text-align: center;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.error-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.error-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+}
+
+.error-message {
+  font-size: 32rpx;
+  opacity: 0.9;
+  margin-bottom: 60rpx;
+  line-height: 1.5;
+}
+
+/* 错误详情 */
+.error-details {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10rpx);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  text-align: left;
+}
+
+.details-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.details-content {
+  font-size: 24rpx;
+  opacity: 0.9;
+  font-family: monospace;
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.retry-btn, .home-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.retry-btn {
+  background: white;
+  color: #ee5a24;
+}
+
+.home-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.details-btn {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+/* 帮助提示 */
+.help-tips {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10rpx);
+  border-radius: 20rpx;
+  padding: 40rpx;
+  text-align: left;
+  margin-top: auto;
+}
+
+.tips-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 25rpx;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  margin-bottom: 15rpx;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.tip-item:last-child {
+  margin-bottom: 0;
+}
